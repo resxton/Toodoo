@@ -1,0 +1,39 @@
+name: Toodoo
+
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  bundleIdPrefix: com.resxton
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  Toodoo:
+    type: application
+    platform: iOS
+    sources:
+      - path: Toodoo
+    settings:
+      base:
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    info:
+      path: Toodoo/Info.plist
+      properties:
+        UILaunchScreen:
+          UILaunchScreen: {}
+    dependencies: []
+
+  ToodooTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ToodooTests
+    dependencies:
+      - target: Toodoo

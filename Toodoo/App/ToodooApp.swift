@@ -4,7 +4,7 @@ import SwiftUI
 struct ToodooApp: App {
   var body: some Scene {
     WindowGroup {
-      ContentView()
+      TodoListView(viewModel: TodoListViewModel())
     }
   }
 }

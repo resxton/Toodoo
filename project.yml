@@ -7,6 +7,9 @@ options:
   createIntermediateGroups: true
   groupSortPosition: top
   generateEmptyDirectories: true
+  usesTabs: false
+  tabWidth: 2
+  indentWidth: 2
 
 settings:
   base:
@@ -20,14 +23,43 @@ targets:
     platform: iOS
     sources:
       - path: Toodoo
+    preBuildScripts:
+      - name: Run SwiftFormat
+        script: |
+          export PATH="$PATH:/usr/local/bin:/opt/homebrew/bin"
+          if which swiftformat >/dev/null; then
+            swiftformat "$SRCROOT"
+          else
+            echo "error: SwiftFormat not installed. Please run: brew install swiftformat"
+            exit 1
+          fi
+        outputFiles: []
+        basedOnDependencyAnalysis: false
+      - name: Run SwiftLint
+        script: |
+          export PATH="$PATH:/usr/local/bin:/opt/homebrew/bin"
+          if which swiftlint >/dev/null; then
+            swiftlint
+          else
+            echo "error: SwiftLint not installed. Please run: brew install swiftlint"
+            exit 1
+          fi
+        outputFiles: []
+        basedOnDependencyAnalysis: false
     settings:
       base:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
     info:
-      path: Toodoo/Info.plist
+      path: Toodoo/Supporting Files/Info.plist
       properties:
         UILaunchScreen:
           UILaunchScreen: {}
+    scheme:
+      testTargets:
+        - ToodooTests
     dependencies: []
 
   ToodooTests:
